@@ -1,0 +1,23 @@
+import {readFileSync} from 'node:fs';
+import {strict as assert} from 'node:assert';
+import {validateReport} from './client-validators.mjs';
+import {readReport} from './workbench-reader.mjs';
+
+const read = filename => JSON.parse(readFileSync(new URL(filename, import.meta.url), 'utf8'));
+const p = read('standard-catalog-fields.json');
+const r = read('standard-synthetic.json');
+assert.equal(r.synthetic,true);
+const company = r.analysis.subject.legal_name_cn;
+const report = validateReport(r,p,company);
+const parsed = readReport(JSON.stringify(report));
+assert.equal(report.data.length,10);
+assert.equal(parsed.rows.length,10);
+assert.equal(parsed.rows[3].returned,5);
+assert.equal(parsed.rows[3].total,8);
+assert.equal(parsed.rows[3].warning,'more_indicated');
+assert.throws(()=>validateReport(r,p,'另一家虚构公司'),/report_subject/);
+assert.throws(()=>validateReport({...r,data:r.data.slice(0,9)},p,company),/report_checklist/);
+console.log('SYNTHETIC ONLY | 纯离线合成测试 | 0 network requests | 0 payments');
+console.log('PASS | Standard client + workbench | 10 checks | ' + report.analysis.decision.status);
+console.log('Shareholders | 5 of 8 rows shown | ' + parsed.rows[3].warning);
+console.log('PASS | Both wrong company and incomplete checklist rejected');

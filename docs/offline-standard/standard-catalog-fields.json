@@ -1,0 +1,91 @@
+{
+  "sku": "screening-standard-v1",
+  "version": "screening-license-fallback-20261013-v1",
+  "price_atomic": 290000,
+  "price_usdc": "0.290000",
+  "currency": "USDC",
+  "network": "eip155:8453",
+  "checks": [
+    {
+      "tool": "v3_company_detail",
+      "label_zh": "主体登记",
+      "contract": "11fb41ddeb3e6f6dd6762bec37a29fdfb1b1447ea37ab1868f7a0b5f43d8c0e3"
+    },
+    {
+      "tool": "v3_operation_exception",
+      "label_zh": "经营异常",
+      "contract": "efbcd0e0a1260c4fe32d3f92007a6a1cbb69487208b23473900b26e0f11086b0"
+    },
+    {
+      "tool": "v3_administrative_penalty",
+      "label_zh": "行政处罚",
+      "contract": "bad3641f7804a845662cdc85ca945ce7f8912184d62c42e2dc01eaa8494873c8"
+    },
+    {
+      "tool": "v3_shareholder_list",
+      "label_zh": "股东",
+      "contract": "87a73400e6658f87aa42e32ba63be75d7533e7137b30299f34eed16cdc21d9d8"
+    },
+    {
+      "tool": "v3_industrial_change",
+      "label_zh": "登记变更",
+      "contract": "3fd9b0c7ef1cd80cce6af9778e459779b7c774b4bc5a4ab0469757b7700dd7ab"
+    },
+    {
+      "tool": "v3_license_list",
+      "label_zh": "行政许可",
+      "contract": "a058ba058d314ede36dd73cad1a1588e79863a15de494f5e470cbeac7881f39c"
+    },
+    {
+      "tool": "v3_tax_credit",
+      "label_zh": "纳税信用",
+      "contract": "d46675651009688a2f473b495f4c541d01b1384295d3e0327daf99fd0781c098"
+    },
+    {
+      "tool": "v3_tax_overdue",
+      "label_zh": "欠税",
+      "contract": "df5b94e2a3a8336d50cfed4b22f992aaf8ebe174150dfc7dce55293a99c20b7c"
+    },
+    {
+      "tool": "v3_court_trial_list",
+      "label_zh": "开庭公告",
+      "contract": "20519d9c1a024ad8a4970ab45a4bee177e4c6acfa8cfbf6b5a6afee1f346925e"
+    },
+    {
+      "tool": "v3_law_list",
+      "label_zh": "裁判文书",
+      "contract": "a9bf7a9228a0f50470aa3886711be9da70bf8218bc64732d22c12f05b1e14af9"
+    }
+  ],
+  "max_jinghai_calls": 10,
+  "max_jinghai_points": 10,
+  "max_qcc_points": 3,
+  "formats": [
+    "json",
+    "zh-CN",
+    "en"
+  ],
+  "retention_hours": 24,
+  "automatic_retry": false,
+  "automatic_paging": false,
+  "partial_report_charged": false,
+  "complete_due_diligence": false,
+  "qcc_automatic_fallback": true,
+  "human_review_included": false,
+  "recovery_token_required": true,
+  "fallback_checks": [
+    {
+      "primary_tool": "v3_license_list",
+      "provider": "qcc",
+      "server": "operation",
+      "tool": "get_administrative_license",
+      "points": 3,
+      "max_records": 100,
+      "trigger": "primary_transport_failure_or_open_circuit",
+      "max_attempts": 1,
+      "result_profile": "qcc_administrative_license_normalized_v1",
+      "coverage": "partial_records_completeness_unestablished"
+    }
+  ],
+  "contract": "8081e4157ecef8216ae1ffcb3d1b23fcdbc2e2f6c4292cb17c04bba7a276744e"
+}

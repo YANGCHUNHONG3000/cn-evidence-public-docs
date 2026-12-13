@@ -33,7 +33,7 @@ export function readReport(raw) {
   if(!isAnalysis)guard(Object.hasOwn(OFFERS,r.sku),'unsupported_product');
   const a=isAnalysis?r:r.analysis,subject=a?.subject??r.subject;
   guard(plain(subject),'missing_subject');
-  const result={sample:false,subject:text(subject.legal_name_cn,200),uscc:text(subject.uscc,100),sku:isAnalysis?'Imported analysis / 导入分析':r.sku,
+  const result={sample:false,synthetic:r.synthetic===true,subject:text(subject.legal_name_cn,200),uscc:text(subject.uscc,100),sku:isAnalysis?'Imported analysis / 导入分析':r.sku,
     when:text(a?.cutoff??r.queried_at??'Unknown / 未知',100),decision:'Qualifications only / 仅资质数据',rows:[],actions:[],limitations:[]};
   if(a){
     guard(a.schema_version==='cn-evidence-analysis/1'&&plain(a.decision)&&['identity_blocked','insufficient_evidence','needs_review'].includes(a.decision.status),'invalid_decision');

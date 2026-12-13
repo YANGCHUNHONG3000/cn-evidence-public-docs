@@ -19,6 +19,6 @@ $('report-file').addEventListener('change',async()=>{clearReport();const current
     for(const row of r.rows){const tr=document.createElement('tr');const labels={conflicting_counts:'Conflicting counts / 数量冲突',more_indicated:'More indicated / 有未取记录线索',completeness_unknown:'Not proven complete / 未证明完整'};
       for(const val of [row.label,row.returned??'Unknown / 未知',row.total??'Unknown / 未知',row.remaining??'Unknown / 未知',labels[row.warning]]){const td=document.createElement('td');td.textContent=String(val);tr.append(td);}
       if(row.warning!=='completeness_unknown')tr.lastChild.className='warning';$('coverage').append(tr);}
-    list('actions',r.actions);list('limitations',r.limitations);$('report-result').hidden=false;$('report-status').textContent=r.sample?'Historical internal sample, not a customer report. / 历史内部样张，非客户案例。':'Local file loaded. Authenticity and payment are not verified. / 已本地读取，未验证真实性或付款。';
+    list('actions',r.actions);list('limitations',r.limitations);$('report-result').hidden=false;$('report-status').textContent=r.synthetic?'Fictional offline example. No live check or payment. / 合成示例，未实查或付款。':r.sample?'Historical internal sample, not a customer report. / 历史内部样张，非客户案例。':'Local file loaded. Authenticity and payment are not verified. / 已本地读取，未验证真实性或付款。';
   }catch{if(current!==generation)return;clearReport();$('report-file').value='';$('report-status').textContent='Cannot read as a supported report. Choose a report JSON, not private state; maximum 2.1 MB. / 无法识别，请选择报告 JSON 而非私密状态文件（最大2.1 MB）。';}
 });

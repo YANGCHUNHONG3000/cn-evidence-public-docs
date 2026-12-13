@@ -1,0 +1,463 @@
+{
+  "synthetic": true,
+  "notice": "OFFLINE TEST ONLY. No actual provider call, order, payment or company. Usage, ID fields and page counts are synthetic.",
+  "schema_version": "cn-evidence-screening-product/1",
+  "sku": "screening-standard-v1",
+  "price_usdc": "0.290000",
+  "contract": "8081e4157ecef8216ae1ffcb3d1b23fcdbc2e2f6c4292cb17c04bba7a276744e",
+  "request_id": "3018bfb6540181196634c68b5352f4e776d52bd246ad13b6bac4a8ca4c7937e6",
+  "checklist": [
+    "v3_company_detail",
+    "v3_operation_exception",
+    "v3_administrative_penalty",
+    "v3_shareholder_list",
+    "v3_industrial_change",
+    "v3_license_list",
+    "v3_tax_credit",
+    "v3_tax_overdue",
+    "v3_court_trial_list",
+    "v3_law_list"
+  ],
+  "usage": {
+    "upstream_attempts": 10,
+    "qcc_calls": 0
+  },
+  "coverage": {
+    "all_contracted_checks_returned": true,
+    "complete_due_diligence": false
+  },
+  "data": [
+    {
+      "tool": "v3_company_detail",
+      "arguments": {
+        "company_name": "纯属虚构（离线测试）示例有限公司"
+      },
+      "response": {
+        "tool": "v3_company_detail",
+        "contract": "11fb41ddeb3e6f6dd6762bec37a29fdfb1b1447ea37ab1868f7a0b5f43d8c0e3",
+        "request_id": "642c63572412a0e53c7aa5219bea2b360bebd8ad0e7f0473556dabb15dbece9f",
+        "result": {
+          "isError": false,
+          "structuredContent": {
+            "status": 200,
+            "success": true,
+            "data": {
+              "id": "000000000000000000000000",
+              "companyName": "纯属虚构（离线测试）示例有限公司",
+              "creditNumber": "000000000000000000",
+              "synthetic": true
+            }
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"data\":{\"companyName\":\"纯属虚构（离线测试）示例有限公司\",\"creditNumber\":\"000000000000000000\",\"id\":\"000000000000000000000000\",\"synthetic\":true},\"status\":200,\"success\":true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "v3_operation_exception",
+      "arguments": {
+        "company_id": "000000000000000000000000"
+      },
+      "response": {
+        "tool": "v3_operation_exception",
+        "contract": "efbcd0e0a1260c4fe32d3f92007a6a1cbb69487208b23473900b26e0f11086b0",
+        "request_id": "29a5a42b6fb83a73bc97cff65198de32cd1941e4f6e62a72a59cd04cdeb8d660",
+        "result": {
+          "isError": false,
+          "structuredContent": {
+            "status": 200,
+            "success": true,
+            "data": {
+              "pageIndex": 1,
+              "pageSize": 5,
+              "records": [],
+              "totalRecords": 0
+            }
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"data\":{\"pageIndex\":1,\"pageSize\":5,\"records\":[],\"totalRecords\":0},\"status\":200,\"success\":true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "v3_administrative_penalty",
+      "arguments": {
+        "company_id": "000000000000000000000000"
+      },
+      "response": {
+        "tool": "v3_administrative_penalty",
+        "contract": "bad3641f7804a845662cdc85ca945ce7f8912184d62c42e2dc01eaa8494873c8",
+        "request_id": "1d144ca6f4b483c2679a82d38eb850984614e2c80c27f3cbed6847edb425e571",
+        "result": {
+          "isError": false,
+          "structuredContent": {
+            "status": 200,
+            "success": true,
+            "data": {
+              "pageIndex": 1,
+              "pageSize": 5,
+              "records": [],
+              "totalRecords": 0
+            }
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"data\":{\"pageIndex\":1,\"pageSize\":5,\"records\":[],\"totalRecords\":0},\"status\":200,\"success\":true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "v3_shareholder_list",
+      "arguments": {
+        "company_id": "000000000000000000000000"
+      },
+      "response": {
+        "tool": "v3_shareholder_list",
+        "contract": "87a73400e6658f87aa42e32ba63be75d7533e7137b30299f34eed16cdc21d9d8",
+        "request_id": "07a91c0681502b40b24ca2a17c1ab20097ecd8be711457116fafd4ed945bc885",
+        "result": {
+          "isError": false,
+          "structuredContent": {
+            "status": 200,
+            "success": true,
+            "data": {
+              "pageIndex": 1,
+              "pageSize": 5,
+              "records": [
+                {
+                  "synthetic": true,
+                  "sample_row": 1
+                },
+                {
+                  "synthetic": true,
+                  "sample_row": 2
+                },
+                {
+                  "synthetic": true,
+                  "sample_row": 3
+                },
+                {
+                  "synthetic": true,
+                  "sample_row": 4
+                },
+                {
+                  "synthetic": true,
+                  "sample_row": 5
+                }
+              ],
+              "totalRecords": 8
+            }
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"data\":{\"pageIndex\":1,\"pageSize\":5,\"records\":[{\"sample_row\":1,\"synthetic\":true},{\"sample_row\":2,\"synthetic\":true},{\"sample_row\":3,\"synthetic\":true},{\"sample_row\":4,\"synthetic\":true},{\"sample_row\":5,\"synthetic\":true}],\"totalRecords\":8},\"status\":200,\"success\":true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "v3_industrial_change",
+      "arguments": {
+        "company_id": "000000000000000000000000"
+      },
+      "response": {
+        "tool": "v3_industrial_change",
+        "contract": "3fd9b0c7ef1cd80cce6af9778e459779b7c774b4bc5a4ab0469757b7700dd7ab",
+        "request_id": "d1f85bf0cf56200e4a946fd58df27d961e297c0aee1896594c1507367e8d7098",
+        "result": {
+          "isError": false,
+          "structuredContent": {
+            "status": 200,
+            "success": true,
+            "data": {
+              "pageIndex": 1,
+              "pageSize": 5,
+              "records": [],
+              "totalRecords": 0
+            }
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"data\":{\"pageIndex\":1,\"pageSize\":5,\"records\":[],\"totalRecords\":0},\"status\":200,\"success\":true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "v3_license_list",
+      "arguments": {
+        "company_id": "000000000000000000000000"
+      },
+      "response": {
+        "tool": "v3_license_list",
+        "contract": "a058ba058d314ede36dd73cad1a1588e79863a15de494f5e470cbeac7881f39c",
+        "request_id": "7e0ab403b9fd738032761e8033f24ab069c6b3cfe2bdea992263af3292b149c9",
+        "result": {
+          "isError": false,
+          "structuredContent": {
+            "status": 200,
+            "success": true,
+            "data": {
+              "pageIndex": 1,
+              "pageSize": 5,
+              "records": [],
+              "totalRecords": 0
+            }
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"data\":{\"pageIndex\":1,\"pageSize\":5,\"records\":[],\"totalRecords\":0},\"status\":200,\"success\":true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "v3_tax_credit",
+      "arguments": {
+        "company_id": "000000000000000000000000"
+      },
+      "response": {
+        "tool": "v3_tax_credit",
+        "contract": "d46675651009688a2f473b495f4c541d01b1384295d3e0327daf99fd0781c098",
+        "request_id": "fd846e728fe4e4e74cd1e3e9292e7e57f33524d54ec7c400dddfe3549a25b7e3",
+        "result": {
+          "isError": false,
+          "structuredContent": {
+            "status": 200,
+            "success": true,
+            "data": {
+              "pageIndex": 1,
+              "pageSize": 5,
+              "records": [],
+              "totalRecords": 0
+            }
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"data\":{\"pageIndex\":1,\"pageSize\":5,\"records\":[],\"totalRecords\":0},\"status\":200,\"success\":true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "v3_tax_overdue",
+      "arguments": {
+        "company_id": "000000000000000000000000"
+      },
+      "response": {
+        "tool": "v3_tax_overdue",
+        "contract": "df5b94e2a3a8336d50cfed4b22f992aaf8ebe174150dfc7dce55293a99c20b7c",
+        "request_id": "47361c54a5c5e8ad1adf8b813121738a75a6c86b387b4380cba2bcd5fd09dc52",
+        "result": {
+          "isError": false,
+          "structuredContent": {
+            "status": 200,
+            "success": true,
+            "data": {
+              "pageIndex": 1,
+              "pageSize": 5,
+              "records": [],
+              "totalRecords": 0
+            }
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"data\":{\"pageIndex\":1,\"pageSize\":5,\"records\":[],\"totalRecords\":0},\"status\":200,\"success\":true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "v3_court_trial_list",
+      "arguments": {
+        "company_id": "000000000000000000000000"
+      },
+      "response": {
+        "tool": "v3_court_trial_list",
+        "contract": "20519d9c1a024ad8a4970ab45a4bee177e4c6acfa8cfbf6b5a6afee1f346925e",
+        "request_id": "b06ff4673b93128e18e2feef87bcf6fd393c8accd068b29c30eefcb8dff64410",
+        "result": {
+          "isError": false,
+          "structuredContent": {
+            "status": 200,
+            "success": true,
+            "data": {
+              "pageIndex": 1,
+              "pageSize": 5,
+              "records": [],
+              "totalRecords": 0
+            }
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"data\":{\"pageIndex\":1,\"pageSize\":5,\"records\":[],\"totalRecords\":0},\"status\":200,\"success\":true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "tool": "v3_law_list",
+      "arguments": {
+        "company_id": "000000000000000000000000"
+      },
+      "response": {
+        "tool": "v3_law_list",
+        "contract": "a9bf7a9228a0f50470aa3886711be9da70bf8218bc64732d22c12f05b1e14af9",
+        "request_id": "abc4d5f3bf4810efeac30a31cd17e48d7eddf855ae241e0e260d8afd5aea5093",
+        "result": {
+          "isError": false,
+          "structuredContent": {
+            "status": 200,
+            "success": true,
+            "data": {
+              "pageIndex": 1,
+              "pageSize": 5,
+              "records": [],
+              "totalRecords": 0
+            }
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"data\":{\"pageIndex\":1,\"pageSize\":5,\"records\":[],\"totalRecords\":0},\"status\":200,\"success\":true}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "analysis": {
+    "schema_version": "cn-evidence-analysis/1",
+    "subject": {
+      "legal_name_cn": "纯属虚构（离线测试）示例有限公司",
+      "uscc": "000000000000000000"
+    },
+    "cutoff": "2026-12-13T00:00:00Z",
+    "decision": {
+      "status": "needs_review",
+      "summary": "Synthetic parser test only. The shareholder page shows 5 of 8 illustrative records.",
+      "next_actions": [
+        "Request the complete shareholder register before reviewing ownership."
+      ]
+    },
+    "sources": [
+      {
+        "module": "v3_company_detail",
+        "label": "主体登记",
+        "state": "ok",
+        "identity_binding": "matched",
+        "returned_count": 1,
+        "vendor_total": 1,
+        "possibly_truncated": false
+      },
+      {
+        "module": "v3_operation_exception",
+        "label": "经营异常",
+        "state": "no_records",
+        "identity_binding": "request_bound",
+        "returned_count": 0,
+        "vendor_total": 0,
+        "possibly_truncated": false
+      },
+      {
+        "module": "v3_administrative_penalty",
+        "label": "行政处罚",
+        "state": "no_records",
+        "identity_binding": "request_bound",
+        "returned_count": 0,
+        "vendor_total": 0,
+        "possibly_truncated": false
+      },
+      {
+        "module": "v3_shareholder_list",
+        "label": "股东",
+        "state": "ok",
+        "identity_binding": "request_bound",
+        "returned_count": 5,
+        "vendor_total": 8,
+        "possibly_truncated": true
+      },
+      {
+        "module": "v3_industrial_change",
+        "label": "登记变更",
+        "state": "no_records",
+        "identity_binding": "request_bound",
+        "returned_count": 0,
+        "vendor_total": 0,
+        "possibly_truncated": false
+      },
+      {
+        "module": "v3_license_list",
+        "label": "行政许可",
+        "state": "no_records",
+        "identity_binding": "request_bound",
+        "returned_count": 0,
+        "vendor_total": 0,
+        "possibly_truncated": false
+      },
+      {
+        "module": "v3_tax_credit",
+        "label": "纳税信用",
+        "state": "no_records",
+        "identity_binding": "request_bound",
+        "returned_count": 0,
+        "vendor_total": 0,
+        "possibly_truncated": false
+      },
+      {
+        "module": "v3_tax_overdue",
+        "label": "欠税",
+        "state": "no_records",
+        "identity_binding": "request_bound",
+        "returned_count": 0,
+        "vendor_total": 0,
+        "possibly_truncated": false
+      },
+      {
+        "module": "v3_court_trial_list",
+        "label": "开庭公告",
+        "state": "no_records",
+        "identity_binding": "request_bound",
+        "returned_count": 0,
+        "vendor_total": 0,
+        "possibly_truncated": false
+      },
+      {
+        "module": "v3_law_list",
+        "label": "裁判文书",
+        "state": "no_records",
+        "identity_binding": "request_bound",
+        "returned_count": 0,
+        "vendor_total": 0,
+        "possibly_truncated": false
+      }
+    ],
+    "limitations": [
+      "Synthetic data for offline testing only. No lookup, payment or live verification.",
+      "An empty page cannot rule out a risk."
+    ]
+  }
+}

@@ -1,5 +1,10 @@
 # CN Evidence — 中国企业数据与筛查报告
 
+**先用合成数据试跑**　[下载标准报告离线示例](https://yangchunhong3000.github.io/cn-evidence-public-docs/cn-evidence-offline-demo.zip) · [查看示例源码](docs/offline-standard/)。解压后进入 `offline-standard`，用 Node.js 20 或更高版本运行 `node check.mjs`。无需安装依赖、联网或连接钱包。示例验证十项数据解析、股东分页提示和主体不一致时的拒绝处理。
+
+**接入智能体**　[接入说明](https://yangchunhong3000.github.io/cn-evidence-public-docs/integration-pilot.html) · [实时报价与范围](https://api.cnevidence.com/free/cn/products) · [HTTP 清单](https://api.cnevidence.com/.well-known/x402.json)。先调用 `get_china_report_options`。402 只表示报价，核对合同后再授权支付。遇到超时先用原订单的私密请求头恢复，避免重复付款。
+
+
 **先看新版报告：**[中文标准报告样张](https://yangchunhong3000.github.io/cn-evidence-public-docs/standard-report-example-zh.html) · [English sample](https://yangchunhong3000.github.io/cn-evidence-public-docs/standard-report-example.html) · [试点范围与接入](https://yangchunhong3000.github.io/cn-evidence-public-docs/integration-pilot.html)。样张是历史内部验收报告的身份脱敏整理摘录，不是客户案例、完整原报告或接口响应结构；查看无需钱包，也不会发起新查询。
 
 **渠道验证：**[PayAPI Market 企业详情条目](https://payapi.market/api/cn-evidence-company-detail)已上架。2026-10-11，平台自行出资完成一次0.011 USDC验证；交易与我方结算、响应发送记录匹配，平台来信确认收到有效企业详情JSON。这只验证该单一路径，不是自然客户需求，也不代表新报告产品或全部工具通过验收。
