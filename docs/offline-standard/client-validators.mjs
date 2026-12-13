@@ -14,7 +14,8 @@ const normalize = s => typeof s === 'string' ? s.replaceAll('（','(').replaceAl
 const digestShape = s => typeof s === 'string' && /^[a-f0-9]{64}$/.test(s);
 
 export function validateProduct(p) {
-  const fallback = p?.version === 'screening-license-fallback-20261013-v1';
+  const legacyFallback = p?.version === 'screening-license-fallback-20261013-v1';
+  const fallback = legacyFallback || p?.version === 'screening-license-gap-20261213-v2';
   guard(p?.sku === SKU && (fallback || p.version === 'screening-20261012-v1') && digestShape(p.contract), 'product_identity');
   guard(p.price_atomic === 290000 && p.price_usdc === '0.290000' && p.currency === 'USDC' && p.network === 'eip155:8453', 'product_price');
   guard(Array.isArray(p.checks) && equal(p.checks.map(c => c.tool), TOOLS) && p.checks.every(c => digestShape(c.contract)), 'product_checklist');
@@ -22,7 +23,7 @@ export function validateProduct(p) {
   guard(equal(p.formats, ['json','zh-CN','en']) && p.recovery_token_required === true, 'product_delivery');
   for (const key of ['automatic_retry','automatic_paging','partial_report_charged','complete_due_diligence','human_review_included']) guard(p[key] === false, 'product_boundary');
   guard(p.qcc_automatic_fallback === fallback, 'product_fallback');
-  if (fallback) guard(equal(p.fallback_checks, [{primary_tool:'v3_license_list',provider:'qcc',server:'operation',tool:'get_administrative_license',points:3,max_records:100,trigger:'primary_transport_failure_or_open_circuit',max_attempts:1,result_profile:'qcc_administrative_license_normalized_v1',coverage:'partial_records_completeness_unestablished'}]), 'product_fallback_scope');
+  if (fallback) guard(equal(p.fallback_checks, [{primary_tool:'v3_license_list',provider:'qcc',server:'operation',tool:'get_administrative_license',points:3,max_records:100,trigger:legacyFallback ? 'primary_transport_failure_or_open_circuit' : 'primary_transport_failure_or_open_circuit_or_incomplete_license_v1',max_attempts:1,result_profile:'qcc_administrative_license_normalized_v1',coverage:'partial_records_completeness_unestablished'}]), 'product_fallback_scope');
   return p;
 }
 
@@ -31,7 +32,8 @@ export function validateReport(r, p, company) {
   guard(r?.schema_version === 'cn-evidence-screening-product/1' && r.sku === SKU && r.contract === p.contract && r.price_usdc === '0.290000', 'report_product');
   guard(digestShape(r.request_id) && equal(r.checklist, TOOLS) && r.data?.length === 10, 'report_checklist');
   const failed = r.data[5]?.response?.failure;
-  const fallback = p.qcc_automatic_fallback && ['primary_transport_failed_or_uncertain','primary_circuit_open_not_dispatched'].includes(failed);
+  const incompleteGap = p.version === 'screening-license-gap-20261213-v2' && failed === 'primary_incomplete_license_v1';
+  const fallback = p.qcc_automatic_fallback && (['primary_transport_failed_or_uncertain','primary_circuit_open_not_dispatched'].includes(failed) || incompleteGap);
   const jhCalls = failed === 'primary_circuit_open_not_dispatched' ? 9 : 10;
   guard(r.usage?.upstream_attempts === jhCalls+(fallback ? 1 : 0) && r.usage?.qcc_calls === (fallback ? 1 : 0), 'report_usage');
   if (fallback) {

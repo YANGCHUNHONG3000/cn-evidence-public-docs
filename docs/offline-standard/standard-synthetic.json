@@ -4,7 +4,7 @@
   "schema_version": "cn-evidence-screening-product/1",
   "sku": "screening-standard-v1",
   "price_usdc": "0.290000",
-  "contract": "8081e4157ecef8216ae1ffcb3d1b23fcdbc2e2f6c4292cb17c04bba7a276744e",
+  "contract": "2536e9b6f04957a69519c2459303f33d56ea5fbf1659ba0496f86e4b2de1f398",
   "request_id": "3018bfb6540181196634c68b5352f4e776d52bd246ad13b6bac4a8ca4c7937e6",
   "checklist": [
     "v3_company_detail",
@@ -35,7 +35,7 @@
       "response": {
         "tool": "v3_company_detail",
         "contract": "11fb41ddeb3e6f6dd6762bec37a29fdfb1b1447ea37ab1868f7a0b5f43d8c0e3",
-        "request_id": "642c63572412a0e53c7aa5219bea2b360bebd8ad0e7f0473556dabb15dbece9f",
+        "request_id": "45b5c39367bf91ccabcf4ddf439d99f47363b677128e80eb5b09d6c1591bc4e4",
         "result": {
           "isError": false,
           "structuredContent": {
@@ -65,7 +65,7 @@
       "response": {
         "tool": "v3_operation_exception",
         "contract": "efbcd0e0a1260c4fe32d3f92007a6a1cbb69487208b23473900b26e0f11086b0",
-        "request_id": "29a5a42b6fb83a73bc97cff65198de32cd1941e4f6e62a72a59cd04cdeb8d660",
+        "request_id": "f812df7417cc46f4343296b33c6f4bc952e7aac1f61527df93a3b3be55bda698",
         "result": {
           "isError": false,
           "structuredContent": {
@@ -95,7 +95,7 @@
       "response": {
         "tool": "v3_administrative_penalty",
         "contract": "bad3641f7804a845662cdc85ca945ce7f8912184d62c42e2dc01eaa8494873c8",
-        "request_id": "1d144ca6f4b483c2679a82d38eb850984614e2c80c27f3cbed6847edb425e571",
+        "request_id": "afdbedc674b35d6d62838aa0ba562e3ea149a16d425b70e7789c7f4070b3a98a",
         "result": {
           "isError": false,
           "structuredContent": {
@@ -125,7 +125,7 @@
       "response": {
         "tool": "v3_shareholder_list",
         "contract": "87a73400e6658f87aa42e32ba63be75d7533e7137b30299f34eed16cdc21d9d8",
-        "request_id": "07a91c0681502b40b24ca2a17c1ab20097ecd8be711457116fafd4ed945bc885",
+        "request_id": "a0a556294c8fea7af802f1c0533fe6a0411cb1471addd2bd14f8d06985c237ee",
         "result": {
           "isError": false,
           "structuredContent": {
@@ -176,7 +176,7 @@
       "response": {
         "tool": "v3_industrial_change",
         "contract": "3fd9b0c7ef1cd80cce6af9778e459779b7c774b4bc5a4ab0469757b7700dd7ab",
-        "request_id": "d1f85bf0cf56200e4a946fd58df27d961e297c0aee1896594c1507367e8d7098",
+        "request_id": "bacf07ac8f2913de680213f74490e464ea86380abb3a27d6ee15d9b0925b88dd",
         "result": {
           "isError": false,
           "structuredContent": {
@@ -206,7 +206,7 @@
       "response": {
         "tool": "v3_license_list",
         "contract": "a058ba058d314ede36dd73cad1a1588e79863a15de494f5e470cbeac7881f39c",
-        "request_id": "7e0ab403b9fd738032761e8033f24ab069c6b3cfe2bdea992263af3292b149c9",
+        "request_id": "bf186b3f420f31665eea8fad9bdc2a662e67ec436bba9e9c2b21189e9f4a6cfe",
         "result": {
           "isError": false,
           "structuredContent": {
@@ -236,7 +236,7 @@
       "response": {
         "tool": "v3_tax_credit",
         "contract": "d46675651009688a2f473b495f4c541d01b1384295d3e0327daf99fd0781c098",
-        "request_id": "fd846e728fe4e4e74cd1e3e9292e7e57f33524d54ec7c400dddfe3549a25b7e3",
+        "request_id": "84e8cb1e65abdd741f00f555b088538961fa4bd007081191fa022391dd8cb5cf",
         "result": {
           "isError": false,
           "structuredContent": {
@@ -266,7 +266,7 @@
       "response": {
         "tool": "v3_tax_overdue",
         "contract": "df5b94e2a3a8336d50cfed4b22f992aaf8ebe174150dfc7dce55293a99c20b7c",
-        "request_id": "47361c54a5c5e8ad1adf8b813121738a75a6c86b387b4380cba2bcd5fd09dc52",
+        "request_id": "8b337f4d4d12298ec83c56e6ad2d686084fdbc3d22540f3f9f02dfb3544a930e",
         "result": {
           "isError": false,
           "structuredContent": {
@@ -296,7 +296,7 @@
       "response": {
         "tool": "v3_court_trial_list",
         "contract": "20519d9c1a024ad8a4970ab45a4bee177e4c6acfa8cfbf6b5a6afee1f346925e",
-        "request_id": "b06ff4673b93128e18e2feef87bcf6fd393c8accd068b29c30eefcb8dff64410",
+        "request_id": "745895c91300725c9a7b653665799cf1547324650b9023e9fe68571332cad40e",
         "result": {
           "isError": false,
           "structuredContent": {
@@ -326,7 +326,7 @@
       "response": {
         "tool": "v3_law_list",
         "contract": "a9bf7a9228a0f50470aa3886711be9da70bf8218bc64732d22c12f05b1e14af9",
-        "request_id": "abc4d5f3bf4810efeac30a31cd17e48d7eddf855ae241e0e260d8afd5aea5093",
+        "request_id": "b64d19f3587af8879cd4ce4dc2c4993b08d8247c8ead9fc2afd16e06bc83a985",
         "result": {
           "isError": false,
           "structuredContent": {

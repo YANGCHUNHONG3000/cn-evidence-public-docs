@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {validateProduct, validateReport} from '../docs/standard-client.mjs';
+import {validateProduct as validateOfflineProduct, validateReport as validateOfflineReport} from '../docs/offline-standard/client-validators.mjs';
 
 const COMPANY = '示例（上海）有限公司';
 const USCC = '91310000MA1FL8XK3Q';
@@ -18,9 +19,10 @@ const canonical = value => JSON.stringify(value, (_key, item) =>
     : item);
 
 // Entirely synthetic fixtures: no real orders, reports, identities, or provider calls.
-function product() {
+function product(version = 'screening-license-gap-20261213-v2') {
+  const legacyFallback = version === 'screening-license-fallback-20261013-v1';
   return {
-    sku: 'screening-standard-v1', version: 'screening-license-fallback-20261013-v1',
+    sku: 'screening-standard-v1', version,
     price_atomic: 290000, price_usdc: '0.290000', currency: 'USDC', network: 'eip155:8453',
     checks: TOOLS.map((tool, i) => ({tool, label_zh: LABELS[i], contract: (i + 1).toString(16).padStart(64, '0')})),
     max_jinghai_calls: 10, max_jinghai_points: 10, max_qcc_points: 3,
@@ -30,7 +32,7 @@ function product() {
     recovery_token_required: true,
     fallback_checks: [{primary_tool:'v3_license_list', provider:'qcc', server:'operation',
       tool:'get_administrative_license', points:3, max_records:100,
-      trigger:'primary_transport_failure_or_open_circuit', max_attempts:1,
+      trigger:legacyFallback ? 'primary_transport_failure_or_open_circuit' : 'primary_transport_failure_or_open_circuit_or_incomplete_license_v1', max_attempts:1,
       result_profile:'qcc_administrative_license_normalized_v1',
       coverage:'partial_records_completeness_unestablished'}],
     contract: 'abcdef0123456789'.repeat(4),
@@ -91,9 +93,29 @@ function report(p = product(), failure = null) {
 test('new version accepts exact product and no-fallback Standard report', () => {
   const p = product();
   assert.doesNotThrow(() => validateProduct(p));
+  assert.doesNotThrow(() => validateOfflineProduct(p));
   const r = report(p);
   assert.equal(r.usage.qcc_calls, 0);
   assert.doesNotThrow(() => validateReport(r, p, COMPANY));
+  assert.doesNotThrow(() => validateOfflineReport(r, p, COMPANY));
+});
+
+test('incomplete-license gap permits one fallback only under the exact new contract', () => {
+  const p = product(), r = report(p, 'primary_incomplete_license_v1');
+  assert.equal(r.usage.upstream_attempts, 11);
+  assert.equal(r.usage.qcc_calls, 1);
+  assert.doesNotThrow(() => validateReport(r, p, COMPANY));
+  assert.doesNotThrow(() => validateOfflineReport(r, p, COMPANY));
+
+  const wrongTrigger = product();
+  wrongTrigger.fallback_checks[0].trigger = 'primary_transport_failure_or_open_circuit';
+  assert.throws(() => validateProduct(wrongTrigger));
+  assert.throws(() => validateOfflineProduct(wrongTrigger));
+  const old = product('screening-license-fallback-20261013-v1');
+  assert.doesNotThrow(() => validateReport(report(old, 'primary_transport_failed_or_uncertain'), old, COMPANY));
+  assert.doesNotThrow(() => validateOfflineReport(report(old, 'primary_transport_failed_or_uncertain'), old, COMPANY));
+  assert.throws(() => validateReport(report(old, 'primary_incomplete_license_v1'), old, COMPANY));
+  assert.throws(() => validateOfflineReport(report(old, 'primary_incomplete_license_v1'), old, COMPANY));
 });
 
 test('license transport failure permits exactly one administrative-license fallback', () => {

@@ -1,6 +1,6 @@
 {
   "sku": "screening-standard-v1",
-  "version": "screening-license-fallback-20261013-v1",
+  "version": "screening-license-gap-20261213-v2",
   "price_atomic": 290000,
   "price_usdc": "0.290000",
   "currency": "USDC",
@@ -81,11 +81,11 @@
       "tool": "get_administrative_license",
       "points": 3,
       "max_records": 100,
-      "trigger": "primary_transport_failure_or_open_circuit",
+      "trigger": "primary_transport_failure_or_open_circuit_or_incomplete_license_v1",
       "max_attempts": 1,
       "result_profile": "qcc_administrative_license_normalized_v1",
       "coverage": "partial_records_completeness_unestablished"
     }
   ],
-  "contract": "8081e4157ecef8216ae1ffcb3d1b23fcdbc2e2f6c4292cb17c04bba7a276744e"
+  "contract": "2536e9b6f04957a69519c2459303f33d56ea5fbf1659ba0496f86e4b2de1f398"
 }

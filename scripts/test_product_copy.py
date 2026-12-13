@@ -24,12 +24,12 @@ OLD_UNAVAILABLE = (
 class ProductCopyTests(unittest.TestCase):
     def test_license_fallback_does_not_claim_whole_bundle_acceptance(self):
         content = (ROOT / 'docs/products.html').read_text(encoding='utf-8')
-        for phrase in ('License-only fallback', 'keeps the total and completeness unknown',
-                       "does not repair the provider's HTTP 404", '3 provider points per call',
-                       'screening-license-fallback-20261013-v1', 'at most two QCC calls',
-                       'As of 2026-10-13, the updated contracts had not had a funded end-to-end purchase',
+        for phrase in ('License-only fallback', 'omits the total and at least one license name',
+                       'screening-license-gap-20261213-v2', 'at most two QCC calls',
+                       'The December Standard and Enhanced contracts have no funded acceptance',
                        'On 2026-10-15, one owner-funded 0.29 USDC Standard MCP test',
-                       'whole bundle is not settled', '上游实际扣费尚未核实'):
+                       'whole bundle is not settled', '上游实际扣费尚未核实',
+                       'other nine checks must pass first', 'conflicting response copies'):
             self.assertIn(phrase, content)
 
     def test_paid_qcc_version_and_pilot_rules_are_not_conflated(self):
@@ -78,7 +78,7 @@ class ProductCopyTests(unittest.TestCase):
         content = (ROOT / 'README.md').read_text(encoding='utf-8')
         self.assertIn('one owner-funded 0.29 USDC Standard MCP test', content)
         self.assertIn('No funded acceptance covers the complete 64-tool catalog', content)
-        self.assertIn('current Enhanced and Resilient contracts have no funded acceptance', content)
+        self.assertIn('December Standard and Enhanced contracts have no funded acceptance', content)
         self.assertIn('do not rerun the purchase or sign another payment', content)
         self.assertIn('never in tool arguments or model-visible prompts', content)
 
