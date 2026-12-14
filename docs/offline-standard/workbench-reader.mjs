@@ -1,8 +1,8 @@
 // CN Evidence | offline audit on 2026-12-13 | parser-only excerpt of the public docs.
 // Pure local presentation helpers. No network, wallet, storage or HTML interpretation.
 export const OFFERS = Object.freeze({
-  'screening-standard-v1': {name:'Standard screening / 标准筛查', price:'0.29', scope:'10 Jinghai-first check dimensions / 十项优先鲸海；Jinghai first page, max 5 per list / 鲸海首页最多五条；conditional ONE QCC license replacement, max 100, incomplete / 许可失败限定兜底一次、最多100条、不完整'},
-  'screening-enhanced-v1': {name:'Qualifications-enhanced screening / 资质增强筛查', price:'0.59', scope:'Standard + ONE QCC qualifications query / 标准十项及许可限定兜底 + 一次企查查资质，最多30条；max two QCC calls / 最多两次企查查；not comprehensive cross-checking / 不是全面交叉核验'},
+  'screening-standard-v1': {name:'Standard screening / 标准筛查', price:'0.29', scope:'11 Jinghai-first check dimensions, including patent, trademark, software copyright and copyright work counts; no IP records / 十一项优先鲸海检查，含专利、商标、软件著作权、作品著作权数量；不含知识产权记录；max 11 attempts; conditional ONE QCC license replacement, max 100, incomplete, max 3 QCC points / 最多调用11次；行政许可限定兜底一次、最多100条、不完整，企查查最多3积分'},
+  'screening-enhanced-v1': {name:'Qualifications-enhanced screening / 资质增强筛查', price:'0.59', scope:'Standard + one QCC qualifications lookup (up to 30) + four IPR first-response lookups (up to 100 each): patents, trademarks, software copyrights, copyright works; 5 QCC checks plus possible license replacement, max 6 calls / 8 points / 标准版 + 一次企查查资质查询（最多30条）+ 四项知识产权首页查询（各最多100条）；共5项企查查检查，加可能的许可回退，最多6次调用、8积分. Counts including pending applications do not certify rights / 数量（含申请中）不证明权利成立'},
   'qcc-qualifications-v1': {name:'QCC qualifications JSON / 企查查资质 JSON', price:'0.03', scope:'ONE qualifications query, max 30 records, no analysis / 一次资质查询，最多30条，不含分析报告'}
 });
 const guard=(ok,label)=>{if(!ok)throw new Error(label);};

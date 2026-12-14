@@ -25,11 +25,11 @@ class ProductCopyTests(unittest.TestCase):
     def test_license_fallback_does_not_claim_whole_bundle_acceptance(self):
         content = (ROOT / 'docs/products.html').read_text(encoding='utf-8')
         for phrase in ('License-only fallback', 'omits the total and at least one license name',
-                       'screening-license-gap-20261213-v2', 'at most two QCC calls',
+                       'screening-ip-20261214-v1', 'maximum six QCC calls and eight points',
                        'The December Standard and Enhanced contracts have no funded acceptance',
                        'On 2026-10-15, one owner-funded 0.29 USDC Standard MCP test',
                        'whole bundle is not settled', '上游实际扣费尚未核实',
-                       'other nine checks must pass first', 'conflicting response copies'):
+                       'other ten checks must pass first', 'conflicting response copies'):
             self.assertIn(phrase, content)
 
     def test_paid_qcc_version_and_pilot_rules_are_not_conflated(self):
@@ -96,9 +96,11 @@ class ProductCopyTests(unittest.TestCase):
             "0.59 USDC",
             "exactly ONE QCC qualifications query",
             "not complete QCC coverage or independent cross-verification",
-            "Standard is 0.29 USDC for ten Jinghai-first check dimensions",
-            "资质增强筛查为 0.59 USDC",
-            "恰好一次企查查资质查询",
+            "Standard is 0.29 USDC for 11 Jinghai-first dimensions",
+            "four IPR first-response lookups",
+            "Counts including pending applications do not certify rights",
+            "增强版为0.59 USDC",
+            "一次企查查资质查询",
         ):
             with self.subTest(phrase=required):
                 self.assertIn(required, content)

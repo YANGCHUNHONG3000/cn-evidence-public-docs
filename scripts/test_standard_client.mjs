@@ -6,16 +6,16 @@ import {validateProduct, validateQuote, validateReport} from '../docs/standard-c
 const COMPANY = '示例（上海）有限公司';
 const USCC = '91310000MA1FL8XK3Q';
 const SKU = 'screening-standard-v1';
-const VERSION = 'screening-20261012-v1';
+const VERSION = 'screening-ip-20261214-v1';
 const URL = 'https://api.cnevidence.com/x402/cn/products/screening-standard-v1';
 const SELLER = '0x3aedb825b264e82676a42b1a6d12ea253c0ce852';
 const USDC = '0x833589fcd6edb6e08f4c7c32d4f71b54bda02913';
 const TOOLS = [
   'v3_company_detail', 'v3_operation_exception', 'v3_administrative_penalty',
   'v3_shareholder_list', 'v3_industrial_change', 'v3_license_list',
-  'v3_tax_credit', 'v3_tax_overdue', 'v3_court_trial_list', 'v3_law_list',
+  'v3_tax_credit', 'v3_tax_overdue', 'v3_court_trial_list', 'v3_law_list', 'v3_intellectual_count',
 ];
-const LABELS = ['主体登记', '经营异常', '行政处罚', '股东', '登记变更', '行政许可', '纳税信用', '欠税', '开庭公告', '裁判文书'];
+const LABELS = ['主体登记', '经营异常', '行政处罚', '股东', '登记变更', '行政许可', '纳税信用', '欠税', '开庭公告', '裁判文书', '知识产权'];
 const hash = value => createHash('sha256').update(value).digest('hex');
 const canonical = value => JSON.stringify(value, (_key, item) =>
   item && typeof item === 'object' && !Array.isArray(item)
@@ -28,14 +28,15 @@ export function fixtureProduct() {
     sku: SKU, version: VERSION, price_atomic: 290000, price_usdc: '0.290000',
     currency: 'USDC', network: 'eip155:8453',
     checks: TOOLS.map((tool, i) => ({tool, label_zh: LABELS[i], contract: (i + 1).toString(16).padStart(64, '0')})),
-    max_jinghai_calls: 10, max_jinghai_points: 10, max_qcc_points: 0,
+    max_jinghai_calls: 11, max_jinghai_points: 11, max_qcc_points: 3,
     formats: ['json', 'zh-CN', 'en'], retention_hours: 24,
     automatic_retry: false, automatic_paging: false, partial_report_charged: false,
-    complete_due_diligence: false, qcc_automatic_fallback: false,
+    complete_due_diligence: false, qcc_automatic_fallback: true,
     human_review_included: false, recovery_token_required: true,
     billing: 'Fixed checklist; all contracted checks must validate before settlement.',
     status: 'implemented', reason: null,
     contract: 'abcdef0123456789'.repeat(4),
+    fallback_checks: [{primary_tool:'v3_license_list',provider:'qcc',server:'operation',tool:'get_administrative_license',points:3,max_records:100,trigger:'primary_transport_failure_or_open_circuit_or_incomplete_license_v1',max_attempts:1,result_profile:'qcc_administrative_license_normalized_v1',coverage:'partial_records_completeness_unestablished'}],
   };
 }
 
@@ -56,6 +57,7 @@ export function fixtureReport(product = fixtureProduct(), companyName = COMPANY,
   const checks = product.checks.map(({tool, contract}, i) => {
     const businessData = i === 0
       ? {companyName, creditNumber: USCC, id: 'synthetic-company-id'}
+      : i === 10 ? {patentNum:1,trademarkNum:2,softwareNum:null,workNum:0,total:3}
       : {pageIndex: 1, pageSize: 5, records: [{synthetic_id: `sample-${i}`}], totalRecords: 8};
     const payload = {status: 200, success: true, data: businessData};
     const childRequest = hash(canonical({parent: operation, sku: product.sku, contract: product.contract, tool}));
@@ -64,15 +66,21 @@ export function fixtureReport(product = fixtureProduct(), companyName = COMPANY,
       result: {isError: false, structuredContent: payload, content: [{type: 'text', text: JSON.stringify(payload)}]},
     }};
   });
+  const source = {module:'v3_intellectual_count', id:'S011', state:'ok', identity_binding:'request_bound',
+    provider:'jinghai', freshness:'within_window', queried_at:'2026-12-14T00:00:00Z'};
+  const ip = {tool:source.module, provider:source.provider, source_id:source.id,
+    queried_at:source.queried_at, dataset_updated_at:null, scope:'reported_counts_only',
+    rights_verified:false, complete_history:false, counts:structuredClone(checks[10].response.result.structuredContent.data)};
   return {
     schema_version: 'cn-evidence-screening-product/1', sku: product.sku,
     contract: product.contract, price_usdc: '0.290000', request_id: operation,
     checklist: product.checks.map(c => c.tool),
-    usage: {upstream_attempts: 10, qcc_calls: 0}, data: checks,
+    usage: {upstream_attempts: 11, qcc_calls: 0, jinghai_calls:11, reserved_qcc_points:0}, data: checks,
     analysis: {
       subject: {legal_name_cn: companyName, uscc: USCC},
       decision: {status: 'review_required'},
-      sources: product.checks.map(c => ({module: c.tool, state: 'ok', identity_binding: 'matched'})),
+      intellectual_property:ip, ip_overview_sha256:hash(canonical(ip)),
+      sources: product.checks.map(c => c.tool === source.module ? source : ({module: c.tool, state: 'ok', identity_binding: 'matched'})),
     },
     coverage: {all_contracted_checks_returned: true, complete_due_diligence: false},
   };
@@ -99,7 +107,7 @@ test('validateProduct rejects wrong identity, price, check order/contracts, and 
   assert.throws(() => validateProduct(badMaxCalls));
   const badMaxPoints = fixtureProduct(); badMaxPoints.max_qcc_points = 1;
   assert.throws(() => validateProduct(badMaxPoints));
-  for (const key of ['automatic_retry', 'automatic_paging', 'partial_report_charged', 'complete_due_diligence', 'qcc_automatic_fallback', 'human_review_included']) {
+  for (const key of ['automatic_retry', 'automatic_paging', 'partial_report_charged', 'complete_due_diligence', 'human_review_included']) {
     const unsafe = fixtureProduct(); unsafe[key] = true;
     assert.throws(() => validateProduct(unsafe), `must reject ${key}=true`);
   }
@@ -132,7 +140,7 @@ test('validateQuote rejects wrong resource, scheme, destination, amount, expiry,
   }
 });
 
-test('validateReport accepts a synthetic ten-check report for the requested company', () => {
+test('validateReport accepts a synthetic eleven-check report for the requested company', () => {
   const product = fixtureProduct();
   assert.doesNotThrow(() => validateReport(fixtureReport(product), product, COMPANY));
 });
@@ -168,4 +176,15 @@ test('validateReport rejects identity, contract, usage, checklist, business-resu
   assert.throws(() => validateReport(wrongSource, product, COMPANY));
   const missingSource = fixtureReport(product); missingSource.analysis.sources.pop();
   assert.throws(() => validateReport(missingSource, product, COMPANY));
+});
+
+test('IP counts must match the bound Jinghai record and cannot imply verified rights', () => {
+  const product=fixtureProduct();
+  for (const mutate of [ip => ip.counts.patentNum++, ip => ip.rights_verified=true,
+      ip => ip.complete_history=true, ip => ip.source_id='S002', ip => ip.dataset_updated_at=ip.queried_at]) {
+    const r=fixtureReport(product);
+    mutate(r.analysis.intellectual_property);
+    r.analysis.ip_overview_sha256=hash(canonical(r.analysis.intellectual_property));
+    assert.throws(() => validateReport(r, product, COMPANY), /intellectual_count_binding/);
+  }
 });
